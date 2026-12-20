@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard - Security Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-logo">🛡️</span>
+        <h1>PhishGuard</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-link active">
+          <span>▦</span> Dashboard
+        </a>
+        <a href="#analyzer-section" class="nav-link">
+          <span>✉</span> Analyze Email
+        </a>
+        <a href="#analyzer-section" class="nav-link">
+          <span>🔗</span> Analyze URL
+        </a>
+        <a href="#history-section" class="nav-link">
+          <span>◷</span> History
+        </a>
+      </nav>
+
+      <div class="sidebar-security">
+        <h3>🛡 Security</h3>
+        <p>● Input Sanitization <span>✓</span></p>
+        <p>● Security Headers <span>✓</span></p>
+        <p>● Request Validation <span>✓</span></p>
+        <p>● Error Handling <span>✓</span></p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="online-dot"></span>
+        Offline Analysis Active
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+      <!-- TOP HEADER -->
+      <header class="main-header">
+        <div>
+          <p class="eyebrow">PHISHGUARD SECURITY CENTER</p>
+          <h2>Dashboard</h2>
+          <p>Overview of your phishing analysis and security insights</p>
+        </div>
+
+        <div class="secure-status">
+          <span>🛡</span> Secure Mode Active
+        </div>
+      </header>
+
+      <!-- STATISTICS -->
+      <section class="stats-grid dashboard-stats">
+
+        <article class="stat-card stat-total">
+          <div class="stat-icon">▤</div>
+          <div>
+            <p>Total Analyses</p>
+            <strong id="stat-total">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card stat-high">
+          <div class="stat-icon">⚠</div>
+          <div>
+            <p>High Risk</p>
+            <strong id="stat-high">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card stat-medium">
+          <div class="stat-icon">⛨</div>
+          <div>
+            <p>Medium Risk</p>
+            <strong id="stat-medium">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card stat-low">
+          <div class="stat-icon">✓</div>
+          <div>
+            <p>Low Risk</p>
+            <strong id="stat-low">0</strong>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="dashboard-toolbar">
+        <p id="stats-message" class="empty-note" hidden></p>
+        <button type="button" id="stats-refresh" class="btn btn-secondary">
+          ↻ Refresh Statistics
+        </button>
+      </div>
+
+      <!-- CHARTS -->
+      <section class="charts-grid">
+
+        <article class="card chart-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SECURITY OVERVIEW</p>
+              <h3>Risk Distribution</h3>
+            </div>
+            <span class="chart-symbol">⌁</span>
+          </div>
+
+          <div class="distribution-section">
+
+            <div class="distribution-row">
+              <span>High Risk</span>
+              <div class="distribution-track">
+                <div id="bar-high" class="distribution-bar bar-high"></div>
+              </div>
+              <strong id="distribution-high">0</strong>
+            </div>
+
+            <div class="distribution-row">
+              <span>Medium Risk</span>
+              <div class="distribution-track">
+                <div id="bar-medium" class="distribution-bar bar-medium"></div>
+              </div>
+              <strong id="distribution-medium">0</strong>
+            </div>
+
+            <div class="distribution-row">
+              <span>Low Risk</span>
+              <div class="distribution-track">
+                <div id="bar-low" class="distribution-bar bar-low"></div>
+              </div>
+              <strong id="distribution-low">0</strong>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="card chart-card type-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ANALYSIS BREAKDOWN</p>
+              <h3>Analysis by Type</h3>
+            </div>
+            <span class="chart-symbol">◉</span>
+          </div>
+
+          <div class="type-summary">
+            <div class="type-item">
+              <span class="type-dot email-dot"></span>
+              <span>Email Analysis</span>
+              <strong id="stat-email">0</strong>
+            </div>
+
+            <div class="type-item">
+              <span class="type-dot url-dot"></span>
+              <span>URL Analysis</span>
+              <strong id="stat-url">0</strong>
+            </div>
+          </div>
+
+          <p class="chart-note">
+            Total email and URL analyses stored in MongoDB.
+          </p>
+        </article>
+
+      </section>
+
+      <!-- ANALYZER -->
+      <section id="analyzer-section" class="analyzer-area">
+
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">THREAT DETECTION</p>
+            <h2>Phishing Analyzer</h2>
+          </div>
+          <span class="section-status">● Ready to Analyze</span>
+        </div>
+
+        <section class="card analyzer-card">
+
+          <div class="tabs" role="tablist" aria-label="Analyzer mode">
+            <button type="button" id="tab-email"
+              class="tab is-active" role="tab"
+              aria-selected="true" aria-controls="panel-email">
+              ✉ Email Analyzer
+            </button>
+
+            <button type="button" id="tab-url"
+              class="tab" role="tab"
+              aria-selected="false" aria-controls="panel-url"
+              tabindex="-1">
+              🔗 URL Analyzer
+            </button>
+          </div>
+
+          <form id="panel-email" class="panel" role="tabpanel">
+
+            <div class="field">
+              <label for="email-sender">Sender</label>
+              <input id="email-sender" type="text" maxlength="320"
+                placeholder="Enter sender email">
+            </div>
+
+            <div class="field">
+              <label for="email-subject">Subject</label>
+              <input id="email-subject" type="text" maxlength="500"
+                placeholder="Enter email subject">
+            </div>
+
+            <div class="field">
+              <label for="email-body">Email Body</label>
+              <textarea id="email-body" rows="7" maxlength="50000"
+                placeholder="Paste email content here"></textarea>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="email-submit">
+                Analyze Email
+              </button>
+              <button type="button" class="btn btn-secondary" id="email-sample">
+                Load Sample
+              </button>
+              <button type="button" class="btn btn-ghost" id="email-clear">
+                Clear
+              </button>
+            </div>
+          </form>
+
+          <form id="panel-url" class="panel" role="tabpanel" hidden>
+
+            <div class="field">
+              <label for="url-input">URL to Inspect</label>
+              <input id="url-input" type="text" maxlength="4096"
+                placeholder="Enter URL to analyze">
+              <p class="hint">
+                URLs are inspected as plain text only.
+                PhishGuard never visits links.
+              </p>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="url-submit">
+                Analyze URL
+              </button>
+              <button type="button" class="btn btn-secondary" id="url-sample">
+                Load Sample
+              </button>
+              <button type="button" class="btn btn-ghost" id="url-clear">
+                Clear
+              </button>
+            </div>
+          </form>
+
+          <div id="error-box" class="error-box" role="alert" hidden></div>
+
+        </section>
+
+        <!-- RESULTS -->
+        <section id="results" class="card results" aria-live="polite" hidden>
+
+          <div class="score-header">
+            <div>
+              <p class="eyebrow">RISK ASSESSMENT</p>
+              <div class="score-row">
+                <span id="score-value" class="score-value">0</span>
+                <span class="score-max">/ 100</span>
+              </div>
+            </div>
+            <span id="risk-badge" class="risk-badge risk-low">Low Risk</span>
+          </div>
+
+          <progress id="risk-meter" class="risk-meter risk-low"
+            max="100" value="0"></progress>
+
+          <div class="result-section">
+            <h2 id="rules-heading">Triggered Rules</h2>
+            <ul id="rules-list" class="rules-list"></ul>
+            <p id="no-rules" class="empty-note" hidden>
+              No suspicious indicators found.
+            </p>
+          </div>
+
+          <div class="result-section">
+            <h2>Recommendations</h2>
+            <ul id="recommendations-list" class="recommendations-list"></ul>
+          </div>
+
+          <p id="disclaimer" class="disclaimer"></p>
+
+        </section>
+
+      </section>
+
+      <!-- RECENT ANALYSES / HISTORY -->
+      <section id="history-section" class="card history-section">
+
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">MONGODB RECORDS</p>
+            <h2>Recent Analyses</h2>
+          </div>
+
+          <button type="button" id="history-refresh"
+            class="btn btn-secondary">
+            ↻ Refresh History
+          </button>
+        </div>
+
+        <p id="history-message" class="empty-note">
+          Loading saved analyses...
+        </p>
+
+        <div id="history-list" class="history-list"></div>
+
+      </section>
+
+      <footer class="main-footer">
+        PhishGuard · Static Rule-Based Phishing Detection
+        <br>
+        <span>Analysis is performed locally by predefined security rules.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
